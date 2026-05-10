@@ -1,0 +1,53 @@
+Nom du fichier :
+taux_chomage_nord_communes_annees.csv
+
+Source :
+Données publiques INSEE / statistiques territoriales françaises
+
+Description :
+Taux de chômage par commune du département du Nord
+pour plusieurs années d’observation (2011, 2016 et 2022).
+
+Années couvertes :
+2011, 2016, 2022
+
+Niveau géographique :
+Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+4
+
+Colonnes :
+- annee : integer
+  Année de mesure du taux de chômage
+
+- code_commune : string
+  Code INSEE de la commune
+
+- commune : string
+  Nom de la commune
+
+- taux_chomage : float
+  Taux de chômage exprimé en pourcentage
+
+Format :
+CSV séparé par des virgules (,)
+
+Types de données :
+- integer
+- string
+- float
+
+Qualité / remarques :
+- Données au niveau communal
+- Présence d’accents dans certains noms de communes
+- Les valeurs de taux_chomage sont numériques décimales
+- Vérifier l’encodage UTF-8 lors de l’import SQL/Python
+
+Utilisation prévue :
+- Analyse territoriale
+- Corrélation avec criminalité, population et résultats électoraux
+- Intégration dans pipeline ETL

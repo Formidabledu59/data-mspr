@@ -1,0 +1,64 @@
+Nom du fichier :
+communes_nord_reference.csv
+
+Source :
+INSEE / Référentiel officiel des communes françaises
+
+Description :
+Référentiel des communes du département du Nord contenant
+les codes INSEE, noms officiels et informations administratives
+liées à la création ou suppression des communes.
+
+Années couvertes :
+Aujourd'hui
+
+Niveau géographique :
+Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+7
+
+Colonnes :
+- type : string
+  Type d’entité administrative (ex : Commune)
+
+- code : string
+  Code INSEE de la commune
+
+- intitule : string
+  Nom officiel de la commune
+
+- intituleSansArticle : string
+  Nom de la commune sans article
+
+- typeArticle : integer
+  Code indiquant le type d’article administratif
+
+- dateCreation : date
+  Date officielle de création de la commune
+
+- dateSuppression : date
+  Date de suppression de la commune (si applicable)
+
+Format :
+CSV séparé par des points-virgules (;)
+
+Types de données :
+- string
+- integer
+- date
+
+Qualité / remarques :
+- Présence d’accents et caractères spéciaux
+- Certaines lignes ont une dateSuppression vide
+- Encodage UTF-8 recommandé
+- Utilisable comme table de référence pour jointures SQL
+
+Utilisation prévue :
+- Standardisation des communes
+- Jointure avec données chômage, criminalité et élections
+- Vérification des codes INSEE
+- Référentiel géographique du projet ETL

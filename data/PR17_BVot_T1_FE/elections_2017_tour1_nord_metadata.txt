@@ -1,0 +1,113 @@
+Nom du fichier :
+elections_presidentielles_2017_tour1_nord.csv
+
+Source :
+Ministère de l’Intérieur – Résultats officiels des élections présidentielles françaises
+
+Description :
+Résultats détaillés du 1er tour de l’élection présidentielle de 2017
+pour les bureaux de vote du département du Nord.
+Le fichier contient les données de participation ainsi que les voix
+obtenues par chaque candidat.
+
+Années couvertes :
+2017
+
+Date de scrutin :
+23 avril 2017
+
+Niveau géographique :
+Bureau de vote / Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+Très élevé (plus de 90 colonnes)
+
+Colonnes principales :
+- Code du département : string
+  Code du département
+
+- Libellé du département : string
+  Nom du département
+
+- Code de la circonscription : string
+  Code électoral de la circonscription
+
+- Libellé de la circonscription : string
+  Nom de la circonscription
+
+- Code de la commune : string
+  Code INSEE de la commune
+
+- Libellé de la commune : string
+  Nom de la commune
+
+- Code du b.vote : string
+  Identifiant du bureau de vote
+
+- Inscrits : integer
+  Nombre d’électeurs inscrits
+
+- Abstentions : integer
+  Nombre d’abstentions
+
+- % Abs/Ins : float
+  Pourcentage d’abstention
+
+- Votants : integer
+  Nombre de votants
+
+- Blancs : integer
+  Nombre de votes blancs
+
+- Nuls : integer
+  Nombre de votes nuls
+
+- Exprimés : integer
+  Nombre de suffrages exprimés
+
+Colonnes candidats :
+Pour chaque candidat :
+- numéro de panneau
+- sexe
+- nom
+- prénom
+- nombre de voix
+- % voix / inscrits
+- % voix / exprimés
+
+Les candidats :
+- Nicolas Dupont-Aignan : DLF (Debout la France)
+- Marine Le Pen : FN / RN (Front National / Rassemblement National)
+- Emmanuel Macron : LREM (La République En Marche)
+- Benoît Hamon : PS (Parti Socialiste)
+- Nathalie Arthaud : LO (Lutte Ouvrière)
+- Philippe Poutou : NPA (Nouveau Parti Anticapitaliste)
+- Jacques Cheminade : S&P (Solidarité et Progrès)
+- Jean Lassalle : Résistons !
+- Jean-Luc Mélenchon : LFI (La France Insoumise)
+- François Asselineau : UPR (Union Populaire Républicaine)
+- François Fillon : LR (Les Républicains)
+
+Format :
+CSV séparé par des points-virgules (;)
+
+Types de données :
+- string
+- integer
+- float
+
+Qualité / remarques :
+- Très grand nombre de colonnes
+- Virgules utilisées comme séparateur décimal
+- Données détaillées par bureau de vote
+- Présence d’accents et caractères spéciaux
+- Encodage UTF-8 recommandé
+
+Utilisation prévue :
+- Analyse électorale territoriale
+- Étude des corrélations avec chômage, criminalité et population
+- Agrégation des résultats au niveau communal
+- Intégration dans pipeline ETL et base SQL

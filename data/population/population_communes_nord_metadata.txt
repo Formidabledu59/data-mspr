@@ -1,0 +1,62 @@
+Nom du fichier :
+population_communes_nord_2006_2023.csv
+
+Source :
+INSEE / Recensement de la population française
+
+Description :
+Population municipale des communes du département du Nord
+pour différentes années de recensement entre 2006 et 2023.
+
+Années couvertes :
+2006 à 2023
+
+Niveau géographique :
+Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+6
+
+Colonnes :
+- GEO : string
+  Code INSEE de la commune
+
+- GEO_OBJECT : string
+  Type d’objet géographique
+  (COM = commune)
+
+- FREQ : string
+  Fréquence des données
+  (A = annuelle)
+
+- POPREF_MEASURE : string
+  Type de mesure de population
+  (PMUN = population municipale)
+
+- TIME_PERIOD : integer
+  Année de recensement
+
+- OBS_VALUE : integer
+  Nombre d’habitants de la commune
+
+Format :
+CSV séparé par des points-virgules (;)
+
+Types de données :
+- string
+- integer
+
+Qualité / remarques :
+- Données annuelles de population municipale
+- Une ligne par commune et par année
+- Codes INSEE compatibles avec les autres datasets du projet
+- Encodage UTF-8 recommandé
+
+Utilisation prévue :
+- Analyse démographique des communes
+- Calcul de ratios par habitant
+- Jointure avec données chômage, criminalité et élections
+- Intégration dans pipeline ETL et base SQL

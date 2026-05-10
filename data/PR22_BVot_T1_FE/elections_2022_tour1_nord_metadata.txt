@@ -1,0 +1,115 @@
+Nom du fichier :
+elections_presidentielles_2022_tour1_nord.csv
+
+Source :
+Ministère de l’Intérieur – Résultats officiels des élections présidentielles françaises
+
+Description :
+Résultats détaillés du 1er tour de l’élection présidentielle de 2022
+pour les bureaux de vote du département du Nord.
+Le fichier contient les données de participation électorale ainsi
+que les résultats obtenus par chaque candidat.
+
+Années couvertes :
+2022
+
+Date de scrutin :
+10 avril 2022
+
+Niveau géographique :
+Bureau de vote / Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+Très élevé (plus de 100 colonnes)
+
+Colonnes principales :
+- Code du département : string
+  Code du département
+
+- Libellé du département : string
+  Nom du département
+
+- Code de la circonscription : string
+  Code électoral de la circonscription
+
+- Libellé de la circonscription : string
+  Nom de la circonscription
+
+- Code de la commune : string
+  Code INSEE de la commune
+
+- Libellé de la commune : string
+  Nom de la commune
+
+- Code du b.vote : string
+  Identifiant du bureau de vote
+
+- Inscrits : integer
+  Nombre d’électeurs inscrits
+
+- Abstentions : integer
+  Nombre d’abstentions
+
+- % Abs/Ins : float
+  Pourcentage d’abstention
+
+- Votants : integer
+  Nombre de votants
+
+- Blancs : integer
+  Nombre de votes blancs
+
+- Nuls : integer
+  Nombre de votes nuls
+
+- Exprimés : integer
+  Nombre de suffrages exprimés
+
+Colonnes candidats :
+Pour chaque candidat :
+- numéro de panneau
+- sexe
+- nom
+- prénom
+- nombre de voix
+- % voix / inscrits
+- % voix / exprimés
+
+Les candidats :
+- Nathalie Arthaud : LO (Lutte Ouvrière)
+- Fabien Roussel : PCF (Parti Communiste Français)
+- Emmanuel Macron : LREM / Renaissance
+- Jean Lassalle : Résistons !
+- Marine Le Pen : RN (Rassemblement National)
+- Éric Zemmour : Reconquête !
+- Jean-Luc Mélenchon : LFI (La France Insoumise)
+- Anne Hidalgo : PS (Parti Socialiste)
+- Yannick Jadot : EELV (Europe Écologie Les Verts)
+- Valérie Pécresse : LR (Les Républicains)
+- Philippe Poutou : NPA (Nouveau Parti Anticapitaliste)
+- Nicolas Dupont-Aignan : DLF (Debout la France)
+
+Format :
+CSV séparé par des points-virgules (;)
+
+Types de données :
+- string
+- integer
+- float
+
+Qualité / remarques :
+- Très grand nombre de colonnes
+- Virgules utilisées comme séparateur décimal
+- Données détaillées par bureau de vote
+- Présence d’accents et caractères spéciaux
+- Encodage UTF-8 recommandé
+
+Utilisation prévue :
+- Analyse électorale territoriale
+- Comparaison des résultats 2017 / 2022
+- Étude des corrélations avec chômage, criminalité et population
+- Agrégation des résultats au niveau communal
+- Intégration dans pipeline ETL et base SQL

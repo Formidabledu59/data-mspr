@@ -1,0 +1,96 @@
+Nom du fichier :
+infractions_communes_nord_2016_2024.csv
+
+Source :
+SSMSI / Ministère de l’Intérieur / données publiques de la délinquance
+
+Description :
+Statistiques des infractions et crimes enregistrés par commune
+dans le département du Nord entre 2016 et 2024.
+Le fichier contient différents types d’infractions, le nombre
+de faits enregistrés ainsi que des taux rapportés à la population.
+
+Années couvertes :
+2016 à 2024
+
+Niveau géographique :
+Commune
+
+Zone géographique :
+Département du Nord (59), France
+
+Nombre de colonnes :
+13
+
+Colonnes :
+- CODGEO_2025 : string
+  Code INSEE de la commune
+
+- annee : integer
+  Année d’observation
+
+- indicateur : string
+  Type d’infraction ou indicateur de criminalité
+
+- unite_de_compte : string
+  Type d’unité mesurée
+  (Victime, Infraction, Véhicule, Mis en cause…)
+
+- nombre : float
+  Nombre de faits enregistrés
+
+- taux_pour_mille : float
+  Taux rapporté pour 1000 habitants
+
+- est_diffuse : string
+  Indique si la donnée est diffusable
+  (diff = diffusable, ndiff = non diffusable)
+
+- insee_pop : integer
+  Population INSEE de référence
+
+- insee_pop_millesime : integer
+  Année de référence de la population
+
+- insee_log : integer
+  Nombre de logements
+
+- insee_log_millesime : integer
+  Année de référence des logements
+
+- complement_info_nombre : float
+  Valeur complémentaire liée au nombre de faits
+
+- complement_info_taux : float
+  Valeur complémentaire liée au taux
+
+Principaux indicateurs :
+- Violences physiques intrafamiliales
+- Violences sexuelles
+- Cambriolages de logement
+- Vols de véhicule
+- Usage de stupéfiants
+- Trafic de stupéfiants
+- Escroqueries et fraudes
+- Dégradations volontaires
+
+Format :
+CSV séparé par des points-virgules (;)
+
+Types de données :
+- string
+- integer
+- float
+
+Qualité / remarques :
+- Présence de valeurs manquantes
+- Virgules utilisées comme séparateur décimal
+- Certaines données sont masquées (ndiff)
+- Données multi-lignes par commune et par année
+- Encodage UTF-8 recommandé
+
+Utilisation prévue :
+- Analyse de la criminalité par commune
+- Étude des corrélations avec chômage et population
+- Création d’indicateurs territoriaux
+- Intégration dans pipeline ETL et base SQL
