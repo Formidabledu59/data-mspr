@@ -2,6 +2,7 @@ import pickle
 import pandas as pd
 from pathlib import Path
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -18,6 +19,14 @@ app = FastAPI(
     title="Electio Analytics API",
     description="API de prédiction du nombre de voix ED",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 class PredictionInput(BaseModel):
