@@ -31,7 +31,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 # BUILD DATASET ML - VERSION NOMBRES BRUTS
 # =========================================================
 
-def build_ml_dataset(output_path: Path = DATA_DIR  / "ml_dataset_elections_nb_voix.csv"):
+def build_ml_dataset(output_path: Path = DATA_DIR / "ml_dataset_elections_nb_voix.csv"):
     print("Extraction des données depuis le schéma étoile...")
 
     query = """
@@ -107,8 +107,18 @@ def build_ml_dataset(output_path: Path = DATA_DIR  / "ml_dataset_elections_nb_vo
 
     pivot[target_cols] = pivot[target_cols].fillna(0).astype(int)
 
+    # =====================================================
+    # COLONNE GAGNANT FAMILLE POLITIQUE
+    # =====================================================
+
+    pivot["gagnant_famille"] = (
+        pivot[target_cols]
+        .idxmax(axis=1)
+        .str.replace("voix_", "", regex=False)
+    )
+
     # Ordre final des colonnes
-    ordered_cols = base_index_cols + target_cols
+    ordered_cols = base_index_cols + target_cols + ["gagnant_famille"]
     pivot = pivot[ordered_cols]
 
     # Export CSV

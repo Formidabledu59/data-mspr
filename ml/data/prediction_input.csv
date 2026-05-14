@@ -1,4 +1,6 @@
-annee,tour,inscrits,exprimes,population,taux_chomage,taux_infraction_pour_mille
-2027,1,15000,11000,12000,8.4,12.1
-2027,1,12000,9000,9800,9.1,10.8
-2028,1,18000,14000,15000,7.9,11.5
+annee,tour,inscrits,population,taux_chomage,taux_infraction_pour_mille
+2027,1,15000,12000,8.4,12.1
+2027,1,21000,18200,7.5,9.9
+2027,1,4200,3600,11.4,50.2
+2027,1,5100,4400,10.7,13.6
+2027,1,39182,63408,15.38,86.816

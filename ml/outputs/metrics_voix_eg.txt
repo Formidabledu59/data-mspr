@@ -1,0 +1,18 @@
+
+Evaluation du modèle Random Forest
+==================================
+
+Target : voix_EG
+Features : ['annee', 'population', 'taux_chomage', 'taux_infraction_pour_mille']
+
+Cross-validation : 5 folds
+
+MSE global : 1472.2746
+RMSE global : 38.3702
+MAE global : 8.8595
+R2 global : 0.7640
+
+MSE CV mean : 1469.9032
+MAE CV mean : 8.8568
+R2 CV mean : 0.8134
+R2 CV std : 0.0895

@@ -1,0 +1,32 @@
+
+Evaluation du modèle gagnant - MLPClassifier
+===========================================
+
+Target : gagnant_famille
+Features : ['population', 'taux_chomage', 'taux_infraction_pour_mille']
+
+Cross-validation : 5 folds
+
+Accuracy globale : 0.7562
+Precision macro : 0.5375
+Recall macro : 0.4312
+F1 macro : 0.4639
+
+Accuracy CV mean : 0.7562
+Accuracy CV std : 0.0172
+Precision CV mean : 0.5420
+Recall CV mean : 0.4320
+F1 CV mean : 0.4526
+
+Rapport de classification :
+              precision    recall  f1-score   support
+
+           C       0.40      0.25      0.31       137
+           D       0.39      0.19      0.26       162
+          ED       0.82      0.95      0.88       939
+           G       0.55      0.33      0.41        54
+
+    accuracy                           0.76      1292
+   macro avg       0.54      0.43      0.46      1292
+weighted avg       0.71      0.76      0.72      1292
+
