@@ -3,6 +3,7 @@ import pandas as pd
 from pathlib import Path
 from sklearn.ensemble import RandomForestRegressor
 
+
 # =========================================================
 # PATHS
 # =========================================================
@@ -12,6 +13,7 @@ DATA_PATH = BASE_DIR / "data" / "ml_dataset_elections_nb_voix.csv"
 MODELS_DIR = BASE_DIR / "models"
 MODELS_DIR.mkdir(exist_ok=True)
 
+
 # =========================================================
 # CONFIG
 # =========================================================
@@ -20,7 +22,8 @@ FEATURES = [
     "annee",
     "population",
     "taux_chomage",
-    "taux_infraction_pour_mille"
+    "taux_infraction_pour_mille",
+    "inscrits"
 ]
 
 TARGETS = [
@@ -31,7 +34,6 @@ TARGETS = [
     "voix_ED"
 ]
 
-# Paramètres repris de Orange / ton script actuel
 MODEL_PARAMS = {
     "n_estimators": 100,
     "max_depth": 11,
@@ -39,6 +41,7 @@ MODEL_PARAMS = {
     "random_state": 42,
     "n_jobs": -1
 }
+
 
 # =========================================================
 # LOAD DATA
@@ -51,6 +54,7 @@ X = df[FEATURES].copy()
 print("Dataset chargé :", df.shape)
 print("Features :", FEATURES)
 print("Targets :", TARGETS)
+
 
 # =========================================================
 # TRAIN + SAVE ALL MODELS

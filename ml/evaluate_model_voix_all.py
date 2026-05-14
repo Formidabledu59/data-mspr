@@ -1,8 +1,11 @@
 import pickle
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
 from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from sklearn.model_selection import cross_val_predict, cross_validate, KFold
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score

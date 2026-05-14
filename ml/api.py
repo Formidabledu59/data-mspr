@@ -5,20 +5,52 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+
+# =========================================================
+# PATHS
+# =========================================================
+
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "models" / "model_voix_ed.pkl"
+MODELS_DIR = BASE_DIR / "models"
 
-with open(MODEL_PATH, "rb") as f:
-    saved = pickle.load(f)
+TARGETS = [
+    "voix_EG",
+    "voix_G",
+    "voix_C",
+    "voix_D",
+    "voix_ED"
+]
 
-model = saved["model"]
-features = saved["features"]
-target = saved["target"]
+
+# =========================================================
+# LOAD MODELS
+# =========================================================
+
+loaded_models = {}
+
+for target_name in TARGETS:
+    model_path = MODELS_DIR / f"model_{target_name.lower()}.pkl"
+
+    with open(model_path, "rb") as f:
+        saved = pickle.load(f)
+
+    loaded_models[target_name] = {
+        "model": saved["model"],
+        "features": saved["features"],
+        "target": saved["target"]
+    }
+
+reference_features = loaded_models[TARGETS[0]]["features"]
+
+
+# =========================================================
+# FASTAPI
+# =========================================================
 
 app = FastAPI(
     title="Electio Analytics API",
-    description="API de prédiction du nombre de voix ED",
-    version="1.0.0"
+    description="API de prédiction du nombre de voix par courant politique",
+    version="2.0.0"
 )
 
 app.add_middleware(
@@ -29,22 +61,32 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+# =========================================================
+# INPUT MODEL
+# =========================================================
+
 class PredictionInput(BaseModel):
     annee: int = Field(..., example=2027)
-    tour: int = Field(..., example=1)
+    tour: int = Field(1, example=1)
     inscrits: float = Field(..., example=15000)
-    exprimes: float = Field(..., example=11000)
     population: float = Field(..., example=12000)
     taux_chomage: float = Field(..., example=8.4)
     taux_infraction_pour_mille: float = Field(..., example=12.1)
 
+
+# =========================================================
+# ROUTES
+# =========================================================
+
 @app.get("/")
 def root():
     return {
-        "message": "API de prédiction voix_ED",
-        "target": target,
-        "features_attendues": features
+        "message": "API de prédiction multi-courants politiques",
+        "targets_disponibles": TARGETS,
+        "features_attendues": reference_features
     }
+
 
 @app.post("/predict")
 def predict(data: PredictionInput):
@@ -52,7 +94,6 @@ def predict(data: PredictionInput):
         "annee": data.annee,
         "tour": data.tour,
         "inscrits": data.inscrits,
-        "exprimes": data.exprimes,
         "population": data.population,
         "taux_chomage": data.taux_chomage,
         "taux_infraction_pour_mille": data.taux_infraction_pour_mille
@@ -60,20 +101,32 @@ def predict(data: PredictionInput):
 
     input_df = pd.DataFrame([input_dict])
 
-    missing_cols = [col for col in features if col not in input_df.columns]
+    missing_cols = [col for col in reference_features if col not in input_df.columns]
     if missing_cols:
         return {
-            "error": "Colonnes manquantes pour le modèle",
+            "error": "Colonnes manquantes pour les modèles",
             "missing_cols": missing_cols,
-            "features_attendues": features,
+            "features_attendues": reference_features,
             "colonnes_recues": input_df.columns.tolist()
         }
 
-    input_df = input_df[features]
+    predictions = {}
 
-    prediction = model.predict(input_df)[0]
+    for target_name in TARGETS:
+        model = loaded_models[target_name]["model"]
+        features = loaded_models[target_name]["features"]
+
+        model_input = input_df[features].copy()
+        pred_value = model.predict(model_input)[0]
+
+        predictions[f"{target_name}_predit"] = round(float(pred_value), 2)
+
+    gagnant_famille_predite = max(predictions, key=predictions.get).replace("_predit", "")
+    total_voix_predites = round(sum(predictions.values()), 2)
 
     return {
         "input": input_dict,
-        "prediction_voix_ED": round(float(prediction), 2)
+        "predictions": predictions,
+        "gagnant_famille_predite": gagnant_famille_predite,
+        "total_voix_predites": total_voix_predites
     }

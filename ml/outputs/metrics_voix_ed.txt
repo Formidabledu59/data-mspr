@@ -3,16 +3,16 @@ Evaluation du modèle Random Forest
 ==================================
 
 Target : voix_ED
-Features : ['annee', 'population', 'taux_chomage', 'taux_infraction_pour_mille']
+Features : ['annee', 'population', 'taux_chomage', 'taux_infraction_pour_mille', 'inscrits']
 
 Cross-validation : 5 folds
 
-MSE global : 222664.6083
-RMSE global : 471.8735
-MAE global : 115.1322
-R2 global : 0.8385
+MSE global : 100148.3135
+RMSE global : 316.4622
+MAE global : 94.2751
+R2 global : 0.9274
 
-MSE CV mean : 222323.9655
-MAE CV mean : 115.0880
-R2 CV mean : 0.8694
-R2 CV std : 0.0828
+MSE CV mean : 100034.5016
+MAE CV mean : 94.2634
+R2 CV mean : 0.9360
+R2 CV std : 0.0435
