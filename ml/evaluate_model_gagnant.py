@@ -1,6 +1,5 @@
 import pickle
 import pandas as pd
-import matplotlib.pyplot as plt
 from pathlib import Path
 
 from sklearn.model_selection import cross_val_predict, cross_validate, StratifiedKFold
@@ -9,9 +8,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     f1_score,
-    classification_report,
-    confusion_matrix,
-    ConfusionMatrixDisplay
+    classification_report
 )
 
 # =========================================================
@@ -39,7 +36,7 @@ target = saved["target"]
 label_encoder = saved["label_encoder"]
 
 # =========================================================
-# ALIGNEMENT FEATURES (IMPORTANT)
+# ALIGNEMENT FEATURES
 # =========================================================
 
 df = df.dropna(subset=features + [target])
@@ -131,20 +128,5 @@ df_pred.to_csv(
     index=False,
     encoding="utf-8"
 )
-
-# =========================================================
-# CONFUSION MATRIX
-# =========================================================
-
-cm = confusion_matrix(y_encoded, y_pred_cv)
-
-fig, ax = plt.subplots(figsize=(8, 6))
-disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=target_names)
-disp.plot(ax=ax, cmap="Blues", colorbar=False)
-
-plt.title("Matrice de confusion - Modèle gagnant")
-plt.tight_layout()
-plt.savefig(OUTPUT_DIR / "confusion_matrix_gagnant.png", dpi=150)
-plt.close()
 
 print(f"Résultats générés dans : {OUTPUT_DIR}")

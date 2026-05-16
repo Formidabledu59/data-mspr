@@ -3,10 +3,6 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
 from sklearn.model_selection import cross_val_predict, cross_validate, KFold
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 
@@ -120,36 +116,6 @@ R2 CV std : {scores["test_r2"].std():.4f}
         encoding="utf-8"
     )
 
-    # Graphe reel vs predit
-    plt.figure(figsize=(8, 6))
-    plt.scatter(y, y_pred_cv, alpha=0.7)
-    plt.xlabel("Valeurs réelles")
-    plt.ylabel("Valeurs prédites")
-    plt.title(f"Random Forest - Réel vs Prédit ({target})")
-    plt.grid(True, alpha=0.3)
-
-    min_val = min(y.min(), y_pred_cv.min())
-    max_val = max(y.max(), y_pred_cv.max())
-    plt.plot([min_val, max_val], [min_val, max_val], "r--")
-
-    plt.tight_layout()
-    plt.savefig(OUTPUT_DIR / f"real_vs_pred_{target.lower()}.png", dpi=150)
-    plt.close()
-
-    # Importance des variables
-    if hasattr(model, "feature_importances_"):
-        model.fit(X, y)
-        importances = model.feature_importances_
-        idx = np.argsort(importances)
-
-        plt.figure(figsize=(8, 5))
-        plt.barh(np.array(features)[idx], importances[idx])
-        plt.xlabel("Importance")
-        plt.title(f"Importance des variables - {target}")
-        plt.tight_layout()
-        plt.savefig(OUTPUT_DIR / f"feature_importance_{target.lower()}.png", dpi=150)
-        plt.close()
-
     summary_rows.append({
         "target": target,
         "mse": mse,
@@ -167,7 +133,12 @@ R2 CV std : {scores["test_r2"].std():.4f}
 # =========================================================
 
 df_summary = pd.DataFrame(summary_rows)
-df_summary.to_csv(OUTPUT_DIR / "metrics_summary_voix_all.csv", index=False, encoding="utf-8")
+
+df_summary.to_csv(
+    OUTPUT_DIR / "metrics_summary_voix_all.csv",
+    index=False,
+    encoding="utf-8"
+)
 
 print(f"\nRésultats générés dans : {OUTPUT_DIR}")
 print(df_summary)
